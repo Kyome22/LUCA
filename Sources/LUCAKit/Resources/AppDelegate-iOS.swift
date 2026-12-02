@@ -1,8 +1,8 @@
-import UIKit
 import DataSource
+import UIKit
 
 public final class AppDelegate: NSObject, UIApplicationDelegate {
-    public let appDependencies = AppDependencies.shared
+    private let appDependencies = AppDependencies.shared
 
     public func application(
         _ application: UIApplication,

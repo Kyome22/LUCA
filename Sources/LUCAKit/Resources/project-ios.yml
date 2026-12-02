@@ -35,9 +35,13 @@ targets:
         SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
         SWIFT_VERSION: 6.0
     scheme:
-      commandLineArguments:
-        "ResetUserDefaults": false
-        "ShowAllData": false
+      environmentVariables:
+        - variable: RESET_USER_DEFAULTS
+          value: "YES"
+          isEnabled: false
+        - variable: SHOW_ALL_DATA
+          value: "YES"
+          isEnabled: false
       testPlans:
         - path: PROJECT_NAME/TestPlan.xctestplan
           defaultPlan: true

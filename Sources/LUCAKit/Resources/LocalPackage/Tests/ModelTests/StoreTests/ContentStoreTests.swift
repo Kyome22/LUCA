@@ -12,7 +12,7 @@ struct ContentStoreTests {
             appStateClient: .testDependency(appState),
             userDefaultsClient: testDependency(of: UserDefaultsClient.self) {
                 $0.bool = { key in
-                    guard key == "isEnabled" else { return false }
+                    guard key == "IS_ENABLED" else { return false }
                     return true
                 }
             }
@@ -50,8 +50,8 @@ struct ContentStoreTests {
         let results = OSAllocatedUnfairLock<[Bool]>(initialState: [])
         let sut = ContentStore(.testDependencies(
             userDefaultsClient: testDependency(of: UserDefaultsClient.self) {
-                $0.setBool = { value, key in
-                    guard key == "isEnabled" else { return }
+                $0.set = { value, key in
+                    guard key == "IS_ENABLED", let value = value as? Bool else { return }
                     results.withLock { $0.append(value) }
                 }
             },

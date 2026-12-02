@@ -1,20 +1,10 @@
 import DataSource
 import SwiftUI
 
-public final class AppDependencies: Sendable {
-    public let appStateClient: AppStateClient
-    public let loggingSystemClient: LoggingSystemClient
-    public let userDefaultsClient: UserDefaultsClient
-
-    nonisolated init(
-        appStateClient: AppStateClient = .liveValue,
-        loggingSystemClient: LoggingSystemClient = .liveValue,
-        userDefaultsClient: UserDefaultsClient = .liveValue
-    ) {
-        self.appStateClient = appStateClient
-        self.loggingSystemClient = loggingSystemClient
-        self.userDefaultsClient = userDefaultsClient
-    }
+public struct AppDependencies: Sendable {
+    public var appStateClient = AppStateClient.liveValue
+    public var loggingSystemClient = LoggingSystemClient.liveValue
+    public var userDefaultsClient = UserDefaultsClient.liveValue
 
     static let shared = AppDependencies()
 }

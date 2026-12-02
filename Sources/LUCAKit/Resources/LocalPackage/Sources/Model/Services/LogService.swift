@@ -1,5 +1,5 @@
-import Foundation
 import DataSource
+import Foundation
 import Logging
 
 struct LogService {

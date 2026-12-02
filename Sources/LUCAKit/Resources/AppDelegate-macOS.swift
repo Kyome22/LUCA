@@ -2,7 +2,7 @@ import AppKit
 import DataSource
 
 public final class AppDelegate: NSObject, NSApplicationDelegate {
-    public let appDependencies = AppDependencies.shared
+    private let appDependencies = AppDependencies.shared
 
     public func applicationDidFinishLaunching(_ notification: Notification) {
         appDependencies.appStateClient.withLock {
