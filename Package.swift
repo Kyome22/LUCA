@@ -19,7 +19,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-argument-parser.git", exact: "1.6.2"),
-        .package(url: "https://github.com/yonaskolb/XcodeGen.git", exact: "2.46.0"),
+        .package(url: "https://github.com/yonaskolb/XcodeGen.git", exact: "2.49.0"),
     ],
     targets: [
         .target(
