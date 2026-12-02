@@ -4,25 +4,18 @@ public struct UserDefaultsRepository: Sendable {
     private var userDefaultsClient: UserDefaultsClient
 
     public var isEnabled: Bool {
-        get {
-            userDefaultsClient.bool("isEnabled")
-        }
-        nonmutating set {
-            userDefaultsClient.setBool(newValue, "isEnabled")
-        }
+        get { userDefaultsClient.bool(.isEnabled) }
+        nonmutating set { userDefaultsClient.set(newValue, .isEnabled) }
     }
 
     public init(_ userDefaultsClient: UserDefaultsClient) {
         self.userDefaultsClient = userDefaultsClient
-
-#if DEBUG
         if ProcessInfo.needsResetUserDefaults {
             userDefaultsClient.removePersistentDomain(Bundle.main.bundleIdentifier!)
         }
         if ProcessInfo.needsShowAllData {
             showAllData()
         }
-#endif
     }
 
     private func showAllData() {

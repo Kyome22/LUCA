@@ -27,8 +27,8 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/apple/swift-async-algorithms.git", exact: "1.1.4"),
-        .package(url: "https://github.com/apple/swift-log.git", exact: "1.8.0"),
+        .package(url: "https://github.com/apple/swift-async-algorithms.git", exact: "1.1.7"),
+        .package(url: "https://github.com/apple/swift-log.git", exact: "1.17.2"),
     ],
     targets: [
         .target(
@@ -43,7 +43,6 @@ let package = Package(
             name: "Model",
             dependencies: [
                 "DataSource",
-                .product(name: "Logging", package: "swift-log"),
             ],
             swiftSettings: swiftSettings
         ),
@@ -58,7 +57,6 @@ let package = Package(
         .testTarget(
             name: "ModelTests",
             dependencies: [
-                "DataSource",
                 "Model",
             ],
             swiftSettings: swiftSettings
