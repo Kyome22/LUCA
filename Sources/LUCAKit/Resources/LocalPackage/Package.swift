@@ -43,7 +43,6 @@ let package = Package(
             name: "Model",
             dependencies: [
                 "DataSource",
-                .product(name: "Logging", package: "swift-log"),
             ],
             swiftSettings: swiftSettings
         ),
@@ -58,7 +57,6 @@ let package = Package(
         .testTarget(
             name: "ModelTests",
             dependencies: [
-                "DataSource",
                 "Model",
             ],
             swiftSettings: swiftSettings
