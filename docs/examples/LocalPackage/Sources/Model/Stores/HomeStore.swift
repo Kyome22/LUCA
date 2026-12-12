@@ -1,3 +1,4 @@
+import DataSource
 import Observation
 
 @MainActor @Observable
@@ -5,13 +6,13 @@ public final class HomeStore: Composable {
     private let appDependencies: AppDependencies
 
     public var path: [Path]
-    public var notes: [String]
+    public var notes: [Note]
     public let action: (Action) async -> Void
 
     public init(
         _ appDependencies: AppDependencies,
         path: [Path] = [],
-        notes: [String] = [],
+        notes: [Note] = [],
         action: @escaping (Action) async -> Void = { _ in }
     ) {
         self.appDependencies = appDependencies
@@ -23,9 +24,13 @@ public final class HomeStore: Composable {
     public func reduce(_ action: Action) async {
         switch action {
         case let .noteRowTapped(note):
-            path.append(.note(.init(appDependencies, note: note, action: { [weak self] in
-                await self?.send(.note($0))
+            path.append(.note(.init(appDependencies, note: note.text, action: { [weak self] in
+                await self?.send(.note(note.id, $0))
             })))
+
+        case let .note(id, .editor(.textSaved(text))):
+            guard let index = notes.firstIndex(where: { $0.id == id }) else { return }
+            notes[index].text = text
 
         case .note:
             break
@@ -33,8 +38,8 @@ public final class HomeStore: Composable {
     }
 
     public enum Action: Sendable {
-        case noteRowTapped(String)
-        case note(NoteStore.Action)
+        case noteRowTapped(Note)
+        case note(Note.ID, NoteStore.Action)
     }
 
     public enum Path: Hashable {

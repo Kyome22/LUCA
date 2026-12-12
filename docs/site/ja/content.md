@@ -349,9 +349,17 @@ View は、子の Store が存在する間だけ子の画面を表示します�
 
 遷移先を `Path` という enum で定義し、各 case に Store を持たせます。遷移先ごとに case を 1 つ足せば、対応が必要な箇所をコンパイラーが教えてくれます。
 
+{{example LocalPackage/Sources/DataSource/Entities/Note.swift}}
+
 {{example LocalPackage/Sources/Model/Stores/HomeStore.swift}}
 
+メモの一覧を持つのは `HomeStore` なので、`NoteStore` を経由して届く `textSaved` にも反応します。Action にメモの `id` を載せることで、どのメモを更新するかがわかります。
+
 {{example LocalPackage/Sources/UserInterface/Views/HomeView.swift}}
+
+テストでは、メモを開き、編集し、保存するというユーザーの操作をそのままたどれます。
+
+{{example LocalPackage/Tests/ModelTests/StoreTests/HomeStoreTests.swift}}
 
 ## Claude Code スキル {#skills}
 

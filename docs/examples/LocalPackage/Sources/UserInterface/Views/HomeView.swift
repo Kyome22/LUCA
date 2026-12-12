@@ -6,8 +6,8 @@ struct HomeView: View {
 
     var body: some View {
         NavigationStack(path: $store.path) {
-            List(store.notes, id: \.self) { note in
-                Button(note) {
+            List(store.notes) { note in
+                Button(note.text) {
                     Task { await store.send(.noteRowTapped(note)) }
                 }
             }

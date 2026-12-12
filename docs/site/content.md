@@ -349,9 +349,17 @@ The view shows the child whenever it exists.
 
 Define the possible destinations as a `Path` enum whose cases carry stores. Add one case per destination, and the compiler points out every place that has to handle it.
 
+{{example LocalPackage/Sources/DataSource/Entities/Note.swift}}
+
 {{example LocalPackage/Sources/Model/Stores/HomeStore.swift}}
 
+The list owns the notes, so `HomeStore` also listens for `textSaved`, which reaches it through `NoteStore`. The action carries the note's `id`, so the store knows which note to update.
+
 {{example LocalPackage/Sources/UserInterface/Views/HomeView.swift}}
+
+A test can walk the same path as the user: open a note, edit it, and save.
+
+{{example LocalPackage/Tests/ModelTests/StoreTests/HomeStoreTests.swift}}
 
 ## Claude Code skills {#skills}
 
