@@ -4,7 +4,7 @@ This is a tool to construct LUCA for Xcode project.
 
 ## What is LUCA?
 
-[LUCA is a modern architecture for SwiftUI development](https://dev.to/kyome22/luca-a-modern-architecture-for-swiftui-development-3g2i).  
+[LUCA is a modern architecture for SwiftUI development](https://kyome22.github.io/LUCA/) ([日本語](https://kyome22.github.io/LUCA/ja/)).  
 It is a practical architecture optimized for the SwiftUI × Observation era.
 
 | L   | Layered                  | Clear 3-layer separation of concerns   |
@@ -113,3 +113,13 @@ luca --name <name> --organization-id <organization-id> [--platform <platform>] [
 | `-o`  | `--organization-id` | Specify the organization identifier (e.g., com.company).        |
 |       | `--platform`        | Specify the target platform (`iOS` or `macOS`). Default: `iOS`. |
 | `-p`  | `--path`            | Specify the path to the directory to create Xcode project.      |
+
+## Documentation Site
+
+The [documentation site](https://kyome22.github.io/LUCA/) is built from `docs/` and deployed when `docs/` or `Sources/` changes on `main`.
+Template code is read from `Sources/LUCAKit/Resources`, so only the prose in `docs/site` and the additional examples in `docs/examples` need manual updates.
+
+```sh
+node docs/build.mjs
+python3 -m http.server --directory _site
+```
