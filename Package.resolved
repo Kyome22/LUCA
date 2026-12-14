@@ -1,5 +1,5 @@
 {
-  "originHash" : "1abd8d5748818cd015471b384b3ff17136f30c964847da5e5dc21898eacb454c",
+  "originHash" : "5104f7966bbb7ece8a01acbd83080183b7d270db3dd33f1d029c38c7285def2e",
   "pins" : [
     {
       "identity" : "aexml",
@@ -87,8 +87,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/yonaskolb/XcodeGen.git",
       "state" : {
-        "revision" : "45ad520d50c26f42b0f4e823e8dd5e18e3ae27c9",
-        "version" : "2.49.0"
+        "revision" : "9a5e725b6f576216344d5d8f90e3ecab26672501",
+        "version" : "2.49.1"
       }
     },
     {
