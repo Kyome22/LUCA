@@ -208,6 +208,8 @@ Service には、複数の Store で使う可能性のあるロジックを置�
 
 - `init` で `AppDependencies` を受け取り、必要な Client や Repository をそこから作る。
 - 基本は `struct` で定義し、必要な場合だけ `actor` にする。
+- `LogService` も含め、ほかの Service に依存しない。共通の変換は Entity に、共通のデータの読み書きは Repository に移し、複数の Service を順に呼ぶ処理は Store か `AppDelegate` に置く。
+- 失敗は `throws` で呼び出し元に伝え、呼び出し元でログに出す。ポーリングのように結果を待つ相手がいない処理では、エラーを `AppState` のストリームに流し、`AppDelegate` が購読して `LogService` に渡す。
 
 :::details LogService: swift-log を使ったログ出力
 

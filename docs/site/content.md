@@ -208,6 +208,8 @@ A service holds logic that more than one store may need. It has no state of its 
 
 - Take `AppDependencies` in `init`, then build the clients and repositories you need from it.
 - Use a `struct`. Choose an `actor` only when you need one.
+- Never depend on another service, `LogService` included. Move shared conversions to an entity and shared data access to a repository, and let the store or `AppDelegate` call services in order.
+- Report failures with `throws` so the caller can log them. For work that nobody waits on, such as polling, send the error to an `AppState` stream that `AppDelegate` passes to `LogService`.
 
 :::details LogService: logging with swift-log
 
